@@ -1,117 +1,163 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>STAR SALON</title>
-    <style>
-        .gallery-img{
-            width: 250px ;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Salon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink: #ca0e6c; --light: #fff5f7; --dark: #2b2b2b; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        color:#333;
-        background: #fff5f7;
-        text-align: center;
-        
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      text-align: center;
     }
-    header {
-        background : linear-gradient(135deg, #d63384, #ff7eb3);
-        color : white;
-        padding: 70px 20px;
+    h1, h2 { font-family: 'Playfair Display', serif; }
 
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: white;
+      padding: 14px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      display: flex; justify-content: center; gap: 25px;
     }
-    header h1{ font-size: 48px; margin: 0 0 10px; }
-    header p{ font-size: 18px; margin: 0 0 25px; }
-    section { padding: 40px 20px; max-width: 900px; margin:auto;}
-    h2{color: #d63384;}
-    .cards{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
-        justify-content: center;
+    nav a {
+      text-decoration: none; color: var(--dark);
+      font-weight: 500; font-size: 15px;
+    }
+    nav a:hover { color: var(--pink); }
 
+    .hero {
+      background:
+        linear-gradient(rgba(214,51,132,0.75), rgba(0,0,0,0.55)),
+        url('1.jpg') center/cover;
+      color: white;
+      padding: 110px 20px;
     }
-    .card{
-        background: white;
-        padding: 25px;
-        border-radius: 12px;
-        width: 250px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    .hero h1 { font-size: 54px; margin: 0 0 10px; }
+    .hero p { font-size: 19px; margin: 0 0 30px; }
+
+    .btn {
+      display: inline-block;
+      background: #0bcf53; color: white;
+      padding: 14px 30px; border-radius: 50px;
+      text-decoration: none; font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
     }
-    .card .icon{font-size: 36px;}
-    .price{color:#d63384; font-weight: bold;}
-    .btn{
-        display: inline-block;
-        background: #25d366;
-        color: white;
-        padding: 14px 28px;
-        border-radius:8px;
-        text-decoration: none;
-        font-weight: bold;
+    .btn:hover { transform: scale(1.06); }
+
+    section { padding: 60px 20px; max-width: 1000px; margin: auto; }
+    h2 { color: var(--pink); font-size: 34px; margin: 0 0 30px; }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+
+    .gallery-img {
+      width: 300px; height: 240px;
+      object-fit: cover; border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
     }
-    footer{
-        background: #333;
-        color:white;
-        padding: 25px 30px;
+    .gallery-img:hover { transform: scale(1.05); }
+
+    .card {
+      background: white; width: 280px;
+      padding: 30px 20px; border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
     }
-    </style>
+    .card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(214,51,132,0.25); }
+    .icon { font-size: 46px; }
+    .card h3 { margin: 10px 0 5px; }
+    .price { color: var(--pink); font-weight: 600; margin: 0; }
+
+    .map iframe { width: 100%; height: 320px; border: 0; border-radius: 16px; }
+
+    footer { background: #2b2b2b; color: white; padding: 35px 20px; }
+    footer p { margin: 6px 0; }
+
+    .float {
+      position: fixed; bottom: 20px; right: 20px; z-index: 20;
+      background: #25d366; color: white; font-size: 30px;
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 38px; }
+      .hero { padding: 80px 20px; }
+      nav { gap: 15px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>STAR SALON</h1>
-        <p>YOUR LOOKS,OUR PRIORITY</p>
-        <a class="btn" href="https://wa.me/919831084375">BOOK YOUR SEAT ON WHATSAPP</a>
-        </header>
 
-        <section>
-            <h2>GALLERY</h2>
-            <div class="cards">
-                <img src="1.jpg" alt="salon" class="gallery-img">
-                <img src="2.jpg" alt="salon" class="gallery-img">
-                <img src="3.jpg" alt="salon" class="gallery-img">
-            </div>
-        </section>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-        <section>
-            <h2>OUR SERVICE</h2>
-            <div class="cards">
-                <div class="card">
-                    <div class="icon">✂️</div>
-                    <h3>HAIRCUT</h3>
-                    <p class="price">STARTING PRICE 150</p>
-                </div>
-                <div class="card">
-                    <div class="icon">💆</div>
-                    <h3> FACIAL </h3>
-                    <p class="price">STARTING PRICE 500</p>
-                </div>
-                <div class="card">
-                    <div class="icon"> 💄</div>
-                    <h3>BRIDAL MAKEUP</h3>
-                    <p class="price">STARTING PRICE 5000</p>
-                </div>
-            </div>
-        </section>
+  <div class="hero">
+    <h1>Star Salon</h1>
+    <p>Your Looks, Our Priority</p>
+    <a class="btn" href="https://wa.me/919831084375">💬 WhatsApp pe Book Karo</a>
+  </div>
 
-        <section>
-            <h2>TIMING</h2>
-            <p>OPENED FROM 10AM TO 8PM</p>
-        </section>
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="cards">
+      <img src="1.jpg" alt="Salon" class="gallery-img">
+      <img src="2.jpg" alt="Salon" class="gallery-img">
+      <img src="3.jpg" alt="Salon" class="gallery-img">
+    </div>
+  </section>
 
-        <section>
-            <h2>OUR LOCATION</h2>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3686.127886988816!2d88.33796617537462!3d22.49938447954376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0270b923eaa0b5%3A0xe8fb0dee4d762f4b!2s7%2C%20Pran%20Krishna%20Chandra%20Ln%2C%20Kalabagan%2C%20Tollygunge%2C%20Kolkata%2C%20West%20Bengal%20700053!5e0!3m2!1sen!2sin!4v1795798464159!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </section>
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">✂️</div>
+        <h3>Haircut</h3>
+        <p class="price">Starting ₹150</p>
+      </div>
+      <div class="card">
+        <div class="icon">💆</div>
+        <h3>Facial</h3>
+        <p class="price">Starting ₹500</p>
+      </div>
+      <div class="card">
+        <div class="icon">💄</div>
+        <h3>Bridal Makeup</h3>
+        <p class="price">Starting ₹5000</p>
+      </div>
+    </div>
+  </section>
 
-        <footer>
-            <p>10 PRAN KRISHNA CHANDRA LANE,KOLKATA 700053</p>
-            <p>CALL ON 9831084375</p>
-        </footer>
-    </body>
-    </html>
-    
+  <section>
+    <h2>Timing</h2>
+    <p>Open daily: 10 AM to 8 PM</p>
+  </section>
+
+  <section id="contact">
+    <h2>Our Location</h2>
+    <div class="map">
+      <https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3686.127886988816!2d88.33796617537462!3d22.49938447954376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0270b923eaa0b5%3A0xe8fb0dee4d762f4b!2s7%2C%20Pran%20Krishna%20Chandra%20Ln%2C%20Kalabagan%2C%20Tollygunge%2C%20Kolkata%2C%20West%20Bengal%20700053!5e0!3m2!1sen!2sin!4v1795798464159!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"!-- Yahan apna purana Google Maps iframe paste karo -->
+    </div>
+  </section>
+
+  <footer>
+    <p>📍 7 pran krishna chandra road,kolkata 700053</p>
+    <p>📞 9831084375</p>
+  </footer>
+
+  <a class="float" href="https://wa.me/91931084375">💬</a>
+
+</body>
+</html>
